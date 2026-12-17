@@ -12,6 +12,8 @@ from libcoveoc4ids.common_checks import common_checks_oc4ids
 from libcoveoc4ids.config import LibCoveOC4IDSConfig
 from libcoveoc4ids.schema import SchemaOC4IDS
 
+from cove_oc4ids.json_examples import format_json_null_examples
+
 logger = logging.getLogger(__name__)
 
 
@@ -81,6 +83,7 @@ def explore_oc4ids(request, pk):
             json_data = json.load(fp)
 
     context = common_checks_oc4ids(context, upload_dir, json_data, schema_oc4ids)
+    format_json_null_examples(context.get("validation_errors"))
 
     for key in ("additional_closed_codelist_values", "additional_open_codelist_values"):
         for codelist_info in context[key].values():
